@@ -1,0 +1,17 @@
+{
+  "name": "evia-shimeji",
+  "version": "1.0.0",
+  "description": "Милая Эвия, живущая на рабочем столе 💜",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Диана",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^33.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.12"
+  }
+}

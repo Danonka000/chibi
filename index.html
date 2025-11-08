@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evia Shimeji</title>
+  <button id="install-btn" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background: #f2c9f9;
+  color: #333;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  display: none;
+  z-index: 100;
+">📥 Установить Эвию</button>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f2c9f9">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Регистрация Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .then(() => console.log("✅ Service Worker зарегистрирован"))
+          .catch(err => console.log("❌ Ошибка регистрации SW:", err));
+      });
+    }
+  </script>
+</head>
+<body>
+  <body>
+  <div id="app"></div>
+
+  <button id="installButton" style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff66cc;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  ">
+    💖 Установить чиби
+  </button>
+  <div id="chibi-container">
+  <img id="chibi" src="images/chibi-normal.png" alt="chibi">
+  <div id="speech-bubble">Привет!</div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+
+  <div id="evia-container"></div>
+
+  <script src="script.js"></script>
+  <script>
+let deferredPrompt;
+const installBtn = document.getElementById("install-btn");
+
+// Когда браузер готов предложить установку — сохраняем событие
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = "block"; // показываем кнопку
+});
+
+// При клике по кнопке — запускаем установку
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === "accepted") {
+    console.log("✅ Пользователь установил приложение");
+  } else {
+    console.log("❌ Пользователь отказался");
+  }
+  deferredPrompt = null;
+  installBtn.style.display = "none";
+});
+
+// Проверяем, уже ли установлено приложение
+window.addEventListener("appinstalled", () => {
+  console.log("🎉 Эвия установлена!");
+  installBtn.style.display = "none";
+});
+</script>
+</body>
+</html>

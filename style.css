@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+#evia {
+  pointer-events: auto;
+}
+
+#evia {
+  position: absolute;
+  bottom: 0;
+  left: 80px;
+  width: 100px;
+  user-select: none;
+  pointer-events: auto;
+  transition: transform 0.2s;
+  cursor: grab;
+}
+.evia-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-family: "Comic Sans MS", "Arial", sans-serif;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  pointer-events: none;
+  animation: fadeInOut 4s ease;
+  color: #333;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.evia-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+}
+
+.evia-panel button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.evia-panel button:hover {
+  transform: scale(1.3);
+}
+#speech-bubble {
+  position: absolute;
+  bottom: 120px; /* над головой чиби */
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: #333;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 14px;
+  max-width: 180px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+#speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px;
+  border-style: solid;
+  border-color: white transparent transparent transparent;
+}
